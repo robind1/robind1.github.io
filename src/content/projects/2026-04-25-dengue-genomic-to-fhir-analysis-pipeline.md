@@ -1,7 +1,7 @@
 ---
-title: "Dengue Genomic Analysis to FHIR"
+title: "Dengue Genomic Analysis to FHIR (DENVtoFHIR)"
 excerpt: "Pipeline for pan-serotype Dengue virus genomic analysis (Illumina and Nanopore) with FHIR Genomics clinical reporting."
-teaser: "/images/denvtofhir.png"
+teaser: "/images/DENVtoFHIR.jpeg"
 date: 2026-04-25
 tags:
   - Nextflow
@@ -24,7 +24,7 @@ This project develops a platform-agnostic pipeline for pan-serotype Dengue virus
 - Converts serotyping, consensus, and genotype results into HL7 FHIR R4 resources including viral consensus genome observations, genetic variant observations, and a diagnostic report
 - Upload FHIR bundle to a FHIR server using OAuth2 authentication for secure sharing
 
-![Diagram Overview of the Dengue Genomic to FHIR Analysis Workflow](/images/dengueworkflow.png)
+![Diagram Overview of the Dengue Genomic to FHIR Analysis Workflow](/images/denvtofhir_flow.jpg)
 
 *Figure 1: DENVtoFHIR workflow.*
 
@@ -62,6 +62,10 @@ Dengue virus has become one of the fastest-growing vector-borne threats globally
   ]
 }
 ```
+
+![Dengue Genomic Analysis Phylogeny](/images/denv_phylo.png)
+
+*Figure 2: Phylogeny tree from the pipeline's FHIR Genomics output using samples from Vogels et al. (2024) ([10.1186/s12864-024-10350-x](https://doi.org/10.1186/s12864-024-10350-x)).*
 
 ## Links
 

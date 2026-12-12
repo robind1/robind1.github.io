@@ -1,7 +1,7 @@
 ---
-title: " KP Genomic Analysis to FHIR "
+title: "KP Genomic Analysis to FHIR (KPtoFHIR)"
 excerpt: "Pipeline for Klebsiella pneumoniae genomic analysis (Illumina, Nanopore) with FHIR Genomics clinical reporting."
-teaser: "/images/KPtoFHIR.png"
+teaser: "/images/KPtoFHIR.jpeg"
 date: 2026-04-25
 tags:
   - Nextflow
@@ -24,7 +24,7 @@ This project develops a platform-agnostic pipeline for Klebsiella pneumoniae gen
 - Converts genomic typing outputs into [HL7 FHIR Genomics resources](https://build.fhir.org/genomics.html) including resistance observations, susceptibility panels, MLST and cgMLST observations, capsule type, O-antigen, virulence score, and a [WHO GLASS](https://www.who.int/initiatives/glass) diagnostic report.
 - Upload FHIR bundle to a FHIR server using OAuth2 authentication for secure sharing
 
-![Diagram Overview of the KP Genomic to FHIR Mutation Analysis Workflow](/images/kpworkflow.png)
+![Diagram Overview of the KP Genomic to FHIR Mutation Analysis Workflow](/images/kptofhir_flow.jpg)
 
 *Figure 1: KPtoFHIR workflow.*
 

@@ -1,15 +1,42 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import ProjectList from '../components/ProjectList.astro';
+import StudioCanvas from '../components/studio/StudioCanvas.astro';
+import { classifyProjectZones, type StudioProject } from '../data/studio';
 
-const projects = (await getCollection('projects')).sort(
+const rawProjects = (await getCollection('projects')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
+
+const projects: StudioProject[] = rawProjects.map((p) => ({
+  id: p.id,
+  slug: p.id,
+  title: p.data.title.trim(),
+  excerpt: p.data.excerpt,
+  teaser: p.data.teaser,
+  tags: p.data.tags,
+  dateLabel: p.data.date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+  }),
+  href: `/projects/${p.id}`,
+  zones: classifyProjectZones(p.data.tags, p.id),
+}));
 ---
 
-<BaseLayout>
-  <Hero />
-  <ProjectList projects={projects} />
+<BaseLayout
+  title="Robin Dosan — Interactive Workspace"
+  description="Interactive 3D workspace showcasing pathogen genomics, HL7 FHIR clinical reporting, immunology, Clarus Healthcare, and VisaSnap."
+  immersive={true}
+>
+  <StudioCanvas />
+  <script
+    type="application/json"
+    id="studio-data"
+    set:html={JSON.stringify({ projects })}
+  />
+  <script>
+    import { initStudioApp } from '../world/studio-app';
+    initStudioApp();
+  </script>
 </BaseLayout>

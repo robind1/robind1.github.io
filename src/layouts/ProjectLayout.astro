@@ -7,28 +7,23 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, excerpt, tags, date } = project.data;
-const formattedDate = date.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-});
+const { title, excerpt, tags } = project.data;
 ---
 
 <BaseLayout title={`${title} — Robin Dosan`} description={excerpt}>
   <article class="mx-auto max-w-3xl px-6 py-16 sm:px-8 sm:py-24">
-    <a
-      href="/#work"
-      class="inline-flex items-center gap-2 text-[14px] text-muted transition-colors hover:text-ink"
-    >
-      <span aria-hidden="true">←</span> Back to work
-    </a>
+    <div>
+      <a
+        href="/#work"
+        class="inline-flex items-center gap-2 text-[14px] text-muted transition-colors hover:text-ink"
+      >
+        <span aria-hidden="true">←</span> Back to workspace
+      </a>
+    </div>
 
     <header class="mt-10 border-b border-line pb-10">
-      <p class="text-[13px] uppercase tracking-[0.18em] text-faint">
-        {formattedDate}
-      </p>
       <h1
-        class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-[2.6rem]"
+        class="text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-[2.6rem]"
       >
         {title}
       </h1>
@@ -53,7 +48,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
         href="/#work"
         class="text-[14px] text-muted transition-colors hover:text-ink"
       >
-        ← All projects
+        ← Back to 3D Workspace
       </a>
     </div>
   </article>

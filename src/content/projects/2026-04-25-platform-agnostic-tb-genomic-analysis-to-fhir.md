@@ -1,7 +1,7 @@
 ---
-title: "TB Genomic Analysis to FHIR"
+title: "TB Genomic Analysis to FHIR (TBtoFHIR)"
 excerpt: "Pipeline for TB resistance and lineage analysis (Illumina, Nanopore, and VCF) with FHIR Genomics clinical reporting."
-teaser: "/images/tbtofhir.png"
+teaser: "/images/TBtoFHIR.jpeg"
 date: 2026-04-25
 tags:
   - Nextflow
@@ -24,7 +24,7 @@ This project develops a platform-agnostic pipeline for Mycobacterium tuberculosi
 - Converts annotated genomic results into HL7 FHIR Genomics resources including variant observations, susceptibility panels, lineage observations, and a diagnostic report
 - Upload FHIR bundle to a FHIR server using OAuth2 authentication for secure sharing
 
-![Diagram Overview of the TB Genomic Analysis to FHIR Workflow](/images/tb-workflow-full.png)
+![Diagram Overview of the TB Genomic Analysis to FHIR Workflow](/images/TBtoFHIR_flow.jpg)
 
 *Figure 1: TBtoFHIR workflow.*
 
@@ -87,9 +87,9 @@ Tuberculosis remains one of the most challenging infectious diseases to manage, 
 }
 ```
 
-![TB Genomic Analysis Example](/images/portfol-1.svg)
+![TB Genomic Analysis Example](/images/phylo_tb.jpg)
 
-*Figure 2: Circular phylogeny tree and transmission network clusters from the pipeline's FHIR Genomics output.*
+*Figure 2: Circular phylogeny tree from the pipeline's FHIR Genomics output using data from Spies et al. (2025) ([10.1016/j.lanmic.2025.101210](https://doi.org/10.1016/j.lanmic.2025.101210)).*
 
 ## Links
 

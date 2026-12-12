@@ -1,0 +1,191 @@
+---
+---
+
+<div class="studio-root">
+  <canvas
+    id="studio-canvas"
+    aria-label="Interactive 3D Bioinformatics Studio of Robin Dosan"
+  ></canvas>
+
+  <!-- Top-left identity pill -->
+  <button
+    type="button"
+    id="studio-brand"
+    class="studio-brand studio-glass"
+    title="About Robin Dosan"
+  >
+    <span class="studio-brand-title">Robin Dosan</span>
+    <span class="studio-brand-sub">Workspace</span>
+  </button>
+
+  <!-- Top-right utility pill -->
+  <div id="topbar" class="studio-glass" role="toolbar" aria-label="Studio controls">
+    <button
+      type="button"
+      id="tb-day"
+      class="tb-btn"
+      aria-pressed="false"
+      title="Toggle Day / Night lighting (N)"
+      aria-label="Toggle Day / Night lighting"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      id="tb-note"
+      class="tb-btn"
+      aria-pressed="false"
+      title="Toggle ambient studio music (M)"
+      aria-label="Toggle ambient studio music"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      id="tb-rest"
+      class="tb-btn"
+      aria-pressed="false"
+      title="Pause or resume Robin's studio walk"
+      aria-label="Pause or resume avatar walk"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Bottom-left zoom controls (bottom-right on mobile) -->
+  <div id="zoomctl" aria-label="Camera zoom controls">
+    <div class="zoom-group studio-glass">
+      <button type="button" id="zoom-in" class="zoom-btn" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" id="zoom-out" class="zoom-btn" aria-label="Zoom out" title="Zoom out">−</button>
+    </div>
+    <button
+      type="button"
+      id="zoom-reset"
+      class="zoom-reset studio-glass"
+      hidden
+      title="Reset camera view (0)"
+    >
+      Reset
+    </button>
+  </div>
+
+  <!-- Onboarding hint -->
+  <div id="studio-hint" class="studio-hint">
+    Whatever catches the light, you can open — drag to pan, scroll to zoom.
+  </div>
+
+  <!-- Bottom centered destinations navigation -->
+  <nav class="studio-nav studio-glass" aria-label="Destinations">
+    <a href="#work" class="studio-nav-link">Work</a>
+    <a href="#ventures" class="studio-nav-link">Ventures</a>
+    <a href="#about" class="studio-nav-link">About</a>
+    <a href="#contact" class="studio-nav-link">Contact</a>
+  </nav>
+
+  <!-- 4-corner hover crop-mark reticle (#hot-ticks) -->
+  <div id="hot-ticks" data-visible="false" aria-hidden="true">
+    <div id="hot-box" class="hot-box">
+      <span class="hot-corner tl"></span>
+      <span class="hot-corner tr"></span>
+      <span class="hot-corner bl"></span>
+      <span class="hot-corner br"></span>
+      <div id="hot-label" class="hot-label"></div>
+    </div>
+  </div>
+
+  <!-- Floating avatar speech bubble -->
+  <div id="avatar-bubble" class="avatar-bubble" data-visible="false" aria-hidden="true"></div>
+
+  <!-- Room toast notification -->
+  <div id="studio-toast" class="studio-toast studio-glass" role="status" aria-live="polite"></div>
+
+  <!-- Mini vinyl player card -->
+  <div id="fx-player" class="studio-glass" data-open="false" data-playing="false">
+    <div class="vinyl-disc" aria-hidden="true"></div>
+    <div class="min-w-0">
+      <div class="text-xs font-medium leading-tight">Late Night Sequencer</div>
+      <div class="text-[11px]" style="color: var(--studio-muted)">
+        Ambient Lo-Fi · <span id="fx-player-time">0:00</span>
+      </div>
+    </div>
+    <button type="button" id="fx-player-toggle" class="studio-chip">Pause</button>
+  </div>
+
+  <!-- Frosted-glass modal overlay -->
+  <div
+    id="studio-modal-backdrop"
+    class="studio-modal-backdrop"
+    data-open="false"
+    aria-hidden="true"
+  >
+    <div
+      class="studio-modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="studio-modal-title"
+    >
+      <div class="studio-modal-header">
+        <div class="min-w-0">
+          <div id="studio-modal-kicker" class="studio-modal-kicker"></div>
+          <h2 id="studio-modal-title" class="studio-modal-title"></h2>
+          <p id="studio-modal-subtitle" class="studio-modal-subtitle"></p>
+        </div>
+        <button
+          type="button"
+          id="studio-modal-close"
+          class="studio-modal-close"
+          aria-label="Close modal"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="studio-modal-body" class="studio-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- WebGL failure / noscript fallback -->
+  <div
+    id="studio-webgl-fallback"
+    hidden
+    class="fixed inset-0 z-50 flex items-center justify-center p-6"
+    style="background: var(--studio-bg)"
+  >
+    <div class="studio-glass max-w-md rounded-2xl p-6 text-center">
+      <h1 class="text-2xl font-medium" style="font-family: var(--font-serif)">Robin Dosan</h1>
+      <p class="mt-2 text-sm" style="color: var(--studio-muted)">
+        WebGL is unavailable in this browser context. Please enable hardware
+        acceleration or WebGL to explore the interactive 3D workspace.
+      </p>
+      <div class="mt-5 flex justify-center gap-3">
+        <a href="/about" class="studio-btn-secondary">About</a>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-[#f7f3eb]">
+      <div class="max-w-md rounded-2xl border border-black/15 bg-white p-6 text-center">
+        <h1 class="text-2xl font-medium">Robin Dosan — Bioinformatics Portfolio</h1>
+        <p class="mt-2 text-sm text-neutral-600">
+          Enable JavaScript to explore the interactive 3D workspace.
+        </p>
+        <div class="mt-4 flex justify-center gap-3">
+          <a href="/about" class="underline">About</a>
+        </div>
+      </div>
+    </div>
+  </noscript>
+</div>
