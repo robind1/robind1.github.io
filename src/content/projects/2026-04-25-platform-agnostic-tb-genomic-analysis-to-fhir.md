@@ -31,7 +31,7 @@ This project develops a platform-agnostic pipeline for Mycobacterium tuberculosi
 
 ## Why This Matters Clinically
 
-Tuberculosis remains one of the most challenging infectious diseases to manage, not just because of its biology, but because of the fragmented and non-standardized state the data across institutions. This pipeline directly addresses both problems.
+Tuberculosis remains one of the most challenging infectious diseases to manage, not just because of its biology, but because of the fragmented and non-standardized state of the data across institutions. This pipeline directly addresses both problems.
 
 **Platform heterogeneity is a real barrier.** Global TB sequencing capacity is distributed across Illumina short-read platforms in high-resource settings and Oxford Nanopore instruments at point-of-care and resource-limited sites, alongside legacy variant call files. A single-platform pipeline forces labs to reprocess data or use inconsistent downstream reporting. A platform-agnostic workflow normalizes outputs from all three input types into a unified reporting model, making resistance and lineage findings comparable.
 

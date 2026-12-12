@@ -141,7 +141,8 @@ body {
 }
 
 .prose figcaption,
-.prose p:has(> img) + p:has(> em:only-child) {
+.prose p:has(> img) + p:has(> em:only-child),
+.prose video + p:has(> em:only-child) {
   margin-top: 0.55rem;
   font-size: 0.8125rem;
   line-height: 1.5;
@@ -913,6 +914,112 @@ body {
   }
 }
 
+/* Subtle 3D station indicator pins */
+.studio-pins {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.studio-pins[data-hidden='true'] {
+  opacity: 0;
+}
+
+.studio-pin {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0.82;
+  transition: opacity 0.18s ease;
+}
+
+.studio-pins[data-hidden='true'] .studio-pin {
+  pointer-events: none;
+}
+
+.studio-pin:hover,
+.studio-pin:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+.studio-pin-pulse {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--studio-accent);
+  opacity: 0;
+  animation: pinPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.studio-pin-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--studio-surface);
+  border: 2px solid var(--studio-accent);
+  box-shadow: 0 2px 8px rgba(18, 16, 12, 0.24);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.studio-pin:hover .studio-pin-dot,
+.studio-pin:focus-visible .studio-pin-dot {
+  transform: scale(1.28);
+  background: var(--studio-accent);
+}
+
+.studio-pin-tag {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translate(-50%, 3px);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--studio-glass-strong);
+  border: 1px solid var(--studio-border);
+  backdrop-filter: blur(12px);
+  color: var(--studio-ink);
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.studio-pin:hover .studio-pin-tag,
+.studio-pin:focus-visible .studio-pin-tag {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.65;
+  }
+  75%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .studio-modal-card,
   .studio-modal-backdrop,
@@ -920,7 +1027,8 @@ body {
   .studio-toast {
     transition: none;
   }
-  #fx-player[data-playing='true'] .vinyl-disc {
+  #fx-player[data-playing='true'] .vinyl-disc,
+  .studio-pin-pulse {
     animation: none;
   }
 }

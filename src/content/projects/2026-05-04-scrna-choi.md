@@ -37,7 +37,7 @@ The workflow reproduces clustering, cell type annotation, and differential expre
 
 ## Why This Matters Clinically
 
-COVID-19 severity is not uniform. Clinical outcomes diverge sharply even among patients with similar viral loads and comorbidity profiles. Understanding what separates mild from severe disease is necessary to treatment decisions.
+COVID-19 severity is not uniform. Clinical outcomes diverge sharply even among patients with similar viral loads and comorbidity profiles. Understanding what separates mild from severe disease is necessary for treatment decisions.
 
 **Single-cell resolution reveals immune heterogeneity that bulk sequencing cannot.** Bulk RNA-seq averages transcriptional signals across all cells in a sample, obscuring cell-type-specific programs. In severe COVID-19, classical monocytes simultaneously activate TNF/IL-1β–driven inflammation and type I interferon signaling, a co-activation pattern that would be diluted in a bulk readout. Identifying this dual activation as a monocyte-specific signature, rather than a pan-PBMC phenomenon, directly informs which cell compartments are relevant targets for immunomodulation.
 

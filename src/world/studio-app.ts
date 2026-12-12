@@ -48,6 +48,8 @@ export function initStudioApp(): void {
   const hotBox = document.getElementById('hot-box');
   const hotLabel = document.getElementById('hot-label');
   const avatarBubble = document.getElementById('avatar-bubble');
+  const studioPinsEl = document.getElementById('studio-pins');
+  const pinElements = new Map<string, HTMLButtonElement>();
   const hintEl = document.getElementById('studio-hint');
   const toastEl = document.getElementById('studio-toast');
 
@@ -90,11 +92,22 @@ export function initStudioApp(): void {
     }, 2800);
   };
 
+  let isHoveringHotspot = false;
+
+  const syncPinsVisibility = () => {
+    studioPinsEl?.setAttribute(
+      'data-hidden',
+      String(Boolean(activeModal) || isHoveringHotspot)
+    );
+  };
+
   let engine: StudioEngine;
   try {
     engine = new StudioEngine(canvas, {
       onHoverChange: (entry, rect) => {
         if (!hotTicks || !hotBox || !hotLabel) return;
+        isHoveringHotspot = Boolean(entry && rect && !activeModal);
+        syncPinsVisibility();
         if (!entry || !rect || activeModal) {
           hotTicks.setAttribute('data-visible', 'false');
           return;
@@ -105,6 +118,30 @@ export function initStudioApp(): void {
         hotBox.style.width = `${rect.width}px`;
         hotBox.style.height = `${rect.height}px`;
         hotLabel.innerHTML = `${esc(entry.label)}<span class="hot-label-sub">· ${esc(entry.subtitle)}</span>`;
+      },
+      onPinsUpdate: (pins) => {
+        if (!studioPinsEl) return;
+        for (const pin of pins) {
+          let btn = pinElements.get(pin.id);
+          if (!btn) {
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'studio-pin';
+            btn.dataset.pinId = pin.id;
+            btn.setAttribute('aria-label', `Open ${pin.label}`);
+            btn.innerHTML = `<span class="studio-pin-pulse" aria-hidden="true"></span><span class="studio-pin-dot" aria-hidden="true"></span><span class="studio-pin-tag">${esc(pin.label)}</span>`;
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (VALID_MODALS.has(pin.id as ZoneId)) {
+                openModal(pin.id as ZoneId, true);
+              }
+            });
+            studioPinsEl.appendChild(btn);
+            pinElements.set(pin.id, btn);
+          }
+          btn.style.left = `${pin.x}px`;
+          btn.style.top = `${pin.y}px`;
+        }
       },
       onSelectHotspot: (id) => {
         if (VALID_MODALS.has(id as ZoneId)) {
@@ -333,8 +370,7 @@ export function initStudioApp(): void {
             .join('')}
         </div>
         <div class="mt-5 flex flex-wrap gap-3">
-          <a href="/about" class="studio-btn-primary">Full About Page →</a>
-          <button type="button" class="studio-btn-secondary" data-jump-zone="contact">Get in Touch</button>
+          <button type="button" class="studio-btn-primary" data-jump-zone="contact">Get in Touch</button>
         </div>`;
     } else if (zone === 'contact') {
       modalKicker.textContent = 'Meeting Room';
@@ -455,6 +491,7 @@ export function initStudioApp(): void {
     modalBackdrop?.setAttribute('aria-hidden', 'false');
     hotTicks?.setAttribute('data-visible', 'false');
     avatarBubble?.setAttribute('data-visible', 'false');
+    syncPinsVisibility();
     updateNavHighlight(zone);
 
     const targetHash = `#${zone}`;
@@ -470,6 +507,7 @@ export function initStudioApp(): void {
     activeModal = null;
     modalBackdrop?.setAttribute('data-open', 'false');
     modalBackdrop?.setAttribute('aria-hidden', 'true');
+    syncPinsVisibility();
     updateNavHighlight(null);
     if (window.location.hash) {
       history.replaceState(null, '', window.location.pathname);

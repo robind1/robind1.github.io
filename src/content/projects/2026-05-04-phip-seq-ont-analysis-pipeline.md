@@ -13,7 +13,7 @@ tags:
 
 This project provides an end-to-end Nextflow pipeline for processing Phage Immunoprecipitation Sequencing (PhIP-Seq) high-throughput data generated from Oxford Nanopore Technologies (ONT). PhIP-Seq is a highly multiplexed method for antibody profiling that enables the characterization of an individual's immunological characteristics, including pathogen exposures and autoantibody repertoires.
 
-The pipeline automates the entire analytical workflow, from raw sequence alignment against custom peptide reference libraries ([Virscan](https://bio-protocol.org/en/bpdetail?id=4464&type=0) or others custom libraries) to statistical evaluation and functional annotation utilizing Immune Epitope Database ([IEDB](https://www.iedb.org/)). To maximize the utility of the results, the pipeline generates an interactive Streamlit dashboard for multidimensional data exploration. The pipeline take reference from Matsen Group [pipeline](https://github.com/matsengrp/phip-flow) and adapt it for ONT data.
+The pipeline automates the entire analytical workflow, from raw sequence alignment against custom peptide reference libraries ([Virscan](https://bio-protocol.org/en/bpdetail?id=4464&type=0) or other custom libraries) to statistical evaluation and functional annotation utilizing Immune Epitope Database ([IEDB](https://www.iedb.org/)). To maximize the utility of the results, the pipeline generates an interactive Streamlit dashboard for multidimensional data exploration. The pipeline takes reference from the Matsen Group [pipeline](https://github.com/matsengrp/phip-flow) and adapts it for ONT data.
 
 ![PhIP-seq workflow diagram](/images/phip-seq2.png)
 
@@ -39,7 +39,7 @@ PhIP-Seq enables simultaneous profiling of antibody reactivity against hundreds 
 
 **Population-scale immunity mapping:** A single PhIP-Seq run can reveal exposure history to dozens of viral species per individual, making it a powerful tool for pathogen surveillance and vaccine response characterization across cohorts.
 
-**Bridging immune profiling and genomics:** By pairing high-throughput antibody data with long-read sequencing and IEDB-validated epitope annotation, this could connects serological findings to genomic context and enable richer interpretation of immune responses.
+**Bridging immune profiling and genomics:** By pairing high-throughput antibody data with long-read sequencing and IEDB-validated epitope annotation, this connects serological findings to genomic context and enables richer interpretation of immune responses.
 
 ![PhIP-Seq Vaccine](/images/phip-seq-vaccine.jpg)
 

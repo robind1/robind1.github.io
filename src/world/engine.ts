@@ -6,6 +6,13 @@ import { createStudioFurniture } from './furniture';
 import { HotspotManager, type HotspotEntry, type ScreenRect } from './hotspots';
 import { createRoom } from './room';
 
+export interface StationPinScreen {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+}
+
 export interface EngineCallbacks {
   onHoverChange?: (
     entry: HotspotEntry | null,
@@ -16,11 +23,20 @@ export interface EngineCallbacks {
     text: string | null,
     pos: { x: number; y: number } | null
   ) => void;
+  onPinsUpdate?: (pins: StationPinScreen[]) => void;
   onAudioState?: (state: AudioState) => void;
   onCameraChange?: (zoom: number, isModified: boolean) => void;
   onToast?: (message: string) => void;
   onFirstInteract?: () => void;
 }
+
+const PIN_ANCHORS: { id: string; label: string; pos: [number, number, number] }[] = [
+  { id: 'work', label: 'Workstation', pos: [4.2, 1.65, -3.8] },
+  { id: 'genomics', label: 'Sequencing Pod', pos: [-5.55, 2.55, -4.15] },
+  { id: 'stack', label: 'Reference Library', pos: [-1.6, 2.7, -5.05] },
+  { id: 'ventures', label: 'Ventures Lounge', pos: [-4.7, 1.7, 3.35] },
+  { id: 'contact', label: 'Meeting Room', pos: [4.6, 1.55, 2.1] },
+];
 
 const DEFAULT_TARGET = new THREE.Vector3(0, 0.75, -0.2);
 const CAM_OFFSET = new THREE.Vector3(18, 15.2, 18);
@@ -465,6 +481,20 @@ export class StudioEngine {
         this.callbacks.onAvatarCaption?.(caption, pos);
       } else {
         this.callbacks.onAvatarCaption?.(null, null);
+      }
+
+      if (this.callbacks.onPinsUpdate) {
+        const v = new THREE.Vector3();
+        const pins: StationPinScreen[] = PIN_ANCHORS.map((anchor) => {
+          v.set(anchor.pos[0], anchor.pos[1], anchor.pos[2]).project(this.camera);
+          return {
+            id: anchor.id,
+            label: anchor.label,
+            x: (v.x * 0.5 + 0.5) * this.viewportW,
+            y: (-v.y * 0.5 + 0.5) * this.viewportH,
+          };
+        });
+        this.callbacks.onPinsUpdate(pins);
       }
     };
     this.rafId = requestAnimationFrame(tick);

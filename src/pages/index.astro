@@ -2,7 +2,13 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StudioCanvas from '../components/studio/StudioCanvas.astro';
-import { classifyProjectZones, type StudioProject } from '../data/studio';
+import {
+  classifyProjectZones,
+  CONTACT_LINKS,
+  SIDE_PROJECTS,
+  STUDIO_PROFILE,
+  type StudioProject,
+} from '../data/studio';
 
 const rawProjects = (await getCollection('projects')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -22,14 +28,81 @@ const projects: StudioProject[] = rawProjects.map((p) => ({
   href: `/projects/${p.id}`,
   zones: classifyProjectZones(p.data.tags, p.id),
 }));
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: STUDIO_PROFILE.name,
+      jobTitle: STUDIO_PROFILE.role,
+      description: STUDIO_PROFILE.bio,
+      url: 'https://robind1.github.io/',
+      sameAs: [CONTACT_LINKS.linkedin, CONTACT_LINKS.github],
+      knowsAbout: [
+        'Bioinformatics',
+        'Pathogen Genomics',
+        'Nextflow',
+        'HL7 FHIR Genomics',
+        'scRNA-seq',
+        'PhIP-Seq',
+        'Computer Vision',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Robin Dosan — Interactive Workspace',
+      url: 'https://robind1.github.io/',
+      description:
+        'Interactive 3D workspace showcasing pathogen genomics, HL7 FHIR clinical reporting, immunology, Clarus Healthcare, and VisaSnap.',
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title="Robin Dosan — Interactive Workspace"
   description="Interactive 3D workspace showcasing pathogen genomics, HL7 FHIR clinical reporting, immunology, Clarus Healthcare, and VisaSnap."
   immersive={true}
+  image="/images/og-workspace.jpg"
+  jsonLd={homeSchema}
 >
   <StudioCanvas />
+
+  <section class="sr-only" aria-label="Portfolio overview for screen readers and search engines">
+    <h1>Robin Dosan — Bioinformatician</h1>
+    <p>{STUDIO_PROFILE.bio}</p>
+
+    <h2>Bioinformatics Projects</h2>
+    <ul>
+      {
+        projects.map((project) => (
+          <li>
+            <a href={project.href}>{project.title}</a> — {project.excerpt}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Ventures</h2>
+    <ul>
+      {
+        SIDE_PROJECTS.map((venture) => (
+          <li>
+            <a href={venture.url}>{venture.title}</a> — {venture.excerpt}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Connect</h2>
+    <ul>
+      <li><a href={CONTACT_LINKS.cal}>Book a 15-minute meeting</a></li>
+      <li><a href={CONTACT_LINKS.linkedin}>LinkedIn</a></li>
+      <li><a href={CONTACT_LINKS.github}>GitHub</a></li>
+    </ul>
+  </section>
+
   <script
     type="application/json"
     id="studio-data"

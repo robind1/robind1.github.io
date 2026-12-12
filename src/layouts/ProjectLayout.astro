@@ -7,10 +7,31 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, excerpt, tags } = project.data;
+const { title, excerpt, tags, teaser } = project.data;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const imageUrl = new URL(teaser, Astro.site).toString();
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title.trim(),
+  description: excerpt,
+  image: imageUrl,
+  keywords: tags.join(', '),
+  url: canonicalUrl,
+  author: {
+    '@type': 'Person',
+    name: 'Robin Dosan',
+    url: 'https://robind1.github.io/',
+  },
+};
 ---
 
-<BaseLayout title={`${title} — Robin Dosan`} description={excerpt}>
+<BaseLayout
+  title={`${title.trim()} — Robin Dosan`}
+  description={excerpt}
+  image={teaser}
+  jsonLd={articleSchema}
+>
   <article class="mx-auto max-w-3xl px-6 py-16 sm:px-8 sm:py-24">
     <div>
       <a
